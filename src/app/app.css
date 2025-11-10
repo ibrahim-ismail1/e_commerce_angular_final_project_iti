@@ -1,0 +1,4 @@
+/* Main content styles */
+main {
+  min-height: calc(100vh - 160px); /* Adjust based on navbar and footer height */
+}

@@ -1,0 +1,50 @@
+<nav *ngIf="!isAdminRoute()" class="navbar navbar-expand-lg navbar-dark bg-primary">
+  <div class="container">
+    <a class="navbar-brand" routerLink="/home">MyApp</a>
+
+    <div class="d-flex align-items-center ms-auto">
+
+      <!-- 🔹 Home -->
+      <a class="nav-link text-white mx-2" routerLink="/home">Home</a>
+
+      <!-- 🔹 Favorites (visible only when logged in) -->
+     <app-favorite-icon class="mx-2" *ngIf="isLoggedIn()"></app-favorite-icon>      
+      <!-- 🔹 Cart -->
+      <app-cart-badge class="mx-2"></app-cart-badge>
+
+      <!-- 🔹 Login/Profile Button -->
+      <button
+        type="button"
+        class="btn btn-light mx-2"
+        (click)="onLoginClick()">
+        {{'Profile'}}
+      </button>
+
+      <!-- 🔹 Logout (only when logged in) -->
+      <button
+        *ngIf="isLoggedIn()"
+        type="button"
+        class="btn btn-outline-light mx-2"
+        (click)="logout()">
+        Logout
+      </button>
+
+      <!--Route to Admin Login-->
+      <button
+      *ngIf="!isLoggedIn()"
+        type="button"
+        class="btn btn-light mx-2"
+        routerLink="admin/login">
+
+        Log As Admin
+       
+      </button>
+
+    </div>
+    <!-- <div>
+      <a class="nav-link d-inline text-white" routerLink="/orders">Orders</a>
+    </div> -->
+  </div>
+</nav>
+
+<router-outlet></router-outlet>
